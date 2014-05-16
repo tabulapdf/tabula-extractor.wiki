@@ -6,8 +6,8 @@ You can leverage the command-line tool that comes with the `tabula-extractor` li
 
 Contents:
 
-* [Install JRuby & tabula-extractor](./#install-jruby--tabula-extractor)
-* [How to get the coordinates of the table you want](./#grab-coordinates-of-the-table-you-want)
+* [Install JRuby & tabula-extractor](#install-jruby--tabula-extractor)
+* [How to get the coordinates of the table you want](#grab-coordinates-of-the-table-you-want)
   * Using Tabula (full web browser version)
   * Using Preview (OS X only)
 * Using tabula-extractor with coordinates
