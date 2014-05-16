@@ -29,6 +29,24 @@ Contents:
 
 The command-line Tabula extractor tool needs the coordinates (in *point measurements*, not *pixels*) of the table you want to extract. (Alternatively, it can auto-detect tables, but if you're dealing with thousands of pages with identical regions, it's better to be explicit.)
 
+### Use **Preview**  to grab table coordinates (OS X only)
+
+1. Open your PDF file in the Preview app
+2. Make sure `Tools > Rectangular selection` is checked.
+3. Open the inspector by going to `Tools > Show inspector`.
+4. Go to the "crop inspector" tab — second from the right, it looks like a ruler
+5. Change "Units" to Points
+6. Select the area you want on the page.
+
+Note the `left`, `top`, `height`, and `width` parameters and calculate the following:
+
+* `y1` = `top`
+* `x1` = `left`
+* `y2` = `top + height`
+* `x2` =  `left + width`
+
+You'll need four values these in Part 3: "Using tabula-extractor with coordinates", below.
+
 ### Use web Tabula to grab table coordinates
 
 Open the full Web version of Tabula. "Upload" the file. Don't use the "Auto-detect tables" setting.
@@ -57,9 +75,6 @@ Copy down these values from `coords`: `x1`, `x2`, `y1` and `y2`. You'll need the
 
 You can close the Tabula app and close that Tabula browser window.
 
-### Use **Preview**  to grab table coordinates (OS X only)
-
-TODO.
 
 
 
