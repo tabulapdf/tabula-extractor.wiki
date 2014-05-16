@@ -8,8 +8,8 @@ Contents:
 
 1. [Install JRuby & tabula-extractor](#install-jruby--tabula-extractor)
 2. [How to get the coordinates of the table you want](#grab-coordinates-of-the-table-you-want)
-  * [Using Tabula (full web browser version)](#use-web-tabula-to-grab-table-coordinates)
   * [Using Preview (OS X only)](#use-preview--to-grab-table-coordinates-os-x-only)
+  * [Using Tabula (full web browser version)](#use-web-tabula-to-grab-table-coordinates)
 3. [Using tabula-extractor with coordinates](#using-tabula-extractor-with-coordinates)
 
 
@@ -49,7 +49,11 @@ You'll need four values these in Part 3: "Using tabula-extractor with coordinate
 
 ### Use web Tabula to grab table coordinates
 
-Open the full Web version of Tabula. "Upload" the file. Don't use the "Auto-detect tables" setting.
+Download the [full web version of Tabula](http://tabula.nerdpower.org/), if you don't have it.
+
+Open the Tabula app and wait for it to load in your browser.
+
+"Upload" the file you want to measure. Don't use the "Auto-detect tables" setting.
 
 ---
 
