@@ -1,4 +1,4 @@
-Say you have a 1,000 page PDF file — or 1,000 separate PDF files — but each page is laid out identically and you want the same table from the middle of the page. Trying this in the full-blown web version of Tabula may not work due to the size, or because each file is a separate file.
+Say you have a 1,000 page PDF file — or 1,000 separate PDF files — but each page is laid out identically and you want the same table from the middle of the page. Trying this in the full-blown web version of Tabula may not work due to the size, or because each file is a separate thing you have to upload and process.
 
 You can leverage the command-line tool that comes with the `tabula-extractor` library (the engine that powers the web-based Tabula everyone knows about) to handle these situations.
 
