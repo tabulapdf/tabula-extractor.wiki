@@ -53,7 +53,7 @@ You'll see a POST request pop up in your network tool. Click on the request.
 
 ---
 
-Copy down these values from `coords`: `x1`, `x2`, `y1` and `y2`.
+Copy down these values from `coords`: `x1`, `x2`, `y1` and `y2`. You'll need these in Part 3: "Using tabula-extractor with coordinates", below.
 
 You can close the Tabula app and close that Tabula browser window.
 
