@@ -6,14 +6,16 @@ You can leverage the command-line tool that comes with the `tabula-extractor` li
 
 Contents:
 
-* [Install JRuby & tabula-extractor](#install-jruby--tabula-extractor)
-* [How to get the coordinates of the table you want](#grab-coordinates-of-the-table-you-want)
-  * Using Tabula (full web browser version)
-  * Using Preview (OS X only)
-* Using tabula-extractor with coordinates
+1. [Install JRuby & tabula-extractor](#install-jruby--tabula-extractor)
+2. [How to get the coordinates of the table you want](#grab-coordinates-of-the-table-you-want)
+  * [Using Tabula (full web browser version)](#use-web-tabula-to-grab-table-coordinates)
+  * [Using Preview (OS X only)](#use-preview--to-grab-table-coordinates-os-x-only)
+3. [Using tabula-extractor with coordinates](#using-tabula-extractor-with-coordinates)
 
 
 ## Install JRuby & tabula-extractor
+
+(Note: these instructions are OSX-specific for now. Steps 4-6 should work for any Linux/Unix-like system, provided you can [install rbenv](https://github.com/sstephenson/rbenv#installation).)
 
 1. Install [homebrew](http://brew.sh/) if you don't have it already.
 2. `brew update`
