@@ -1,3 +1,3 @@
-Docs are TODO.
+[[Using the tabula-extractor command line tool|Using-the-command-line-tabula-extractor-tool]]
 
-For now, see the README [in the main repo](https://github.com/jazzido/tabula-extractor).
+See also: [README.md in the main repo](https://github.com/jazzido/tabula-extractor).
