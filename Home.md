@@ -10,11 +10,13 @@ jruby -S gem install tabula-extractor
 -- 1 -- We must install jruby first:
 
 `wget https://s3.amazonaws.com/jruby.org/downloads/1.7.16.1/jruby-bin-1.7.16.1.tar.gz`
+
 `tar zxvf jruby-bin-1.7.16.1.tar.gz`
 
 append to ~/.bashrc the rows below:
 
 `export JRUBY_HOME=$HOME/jruby-1.7.16.1`
+
 `export PATH=$JRUBY_HOME/bin:$PATH`
 
 Then install jruby
