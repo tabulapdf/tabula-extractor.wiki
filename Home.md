@@ -6,10 +6,7 @@ See also: [README.md in the main repo](https://github.com/jazzido/tabula-extract
 
 [[How to install tabula-extractor in ubuntu (tested on 14.04 and 14.10)]]
 
-tabula-extractor only works with JRuby 1.7 or newer. Install JRuby and run
-jruby -S gem install tabula-extractor 
-
-We must install jruby first:
+tabula-extractor only works with JRuby 1.7 or newer. We must install jruby first:
 
 `cd $HOME`
 
