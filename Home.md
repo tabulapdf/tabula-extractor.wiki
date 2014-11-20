@@ -9,7 +9,9 @@ See also: [README.md in the main repo](https://github.com/jazzido/tabula-extract
 tabula-extractor only works with JRuby 1.7 or newer. Install JRuby and run
 jruby -S gem install tabula-extractor 
 
--- 1 -- We must install jruby first:
+We must install jruby first:
+
+`cd $HOME`
 
 `wget https://s3.amazonaws.com/jruby.org/downloads/1.7.16.1/jruby-bin-1.7.16.1.tar.gz`
 
