@@ -73,6 +73,8 @@ The command-line Tabula extractor tool needs the coordinates (in *point measurem
 
 ### Use the Tabula app to grab table coordinates
 
+(You'll need a version of Tabula 0.9.6 or newer. That version came out at the end of September 2014.)
+
 1. Download Tabula from http://tabula.technology/ if you haven't already.
 2. Open Tabula and upload your PDF into the local web page that appears. (Don't worry! This web site is on your computer and none of your data gets shared onto the internet.)
 3. Select a table area, and when the download prompt appears, click "Advanced Options" in the lower-left.
