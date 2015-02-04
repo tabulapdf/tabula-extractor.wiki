@@ -8,26 +8,40 @@ Contents:
 
 1. [Install JRuby & tabula-extractor](#install-jruby--tabula-extractor)
 2. [How to get the coordinates of the table you want](#grab-coordinates-of-the-table-you-want)
-  * [Using Preview (OS X only)](#use-preview--to-grab-table-coordinates-os-x-only)
   * [Using Tabula (full web browser version)](#use-web-tabula-to-grab-table-coordinates)
+  * [Using Preview (OS X only)](#use-preview--to-grab-table-coordinates-os-x-only)
 3. [Using tabula-extractor with coordinates](#using-tabula-extractor-with-coordinates)
 
 
 ## Install JRuby & tabula-extractor
 
-(Note: these instructions are OSX-specific for now. Steps 4-6 should work for any Linux/Unix-like system, provided you can [install rbenv](https://github.com/sstephenson/rbenv#installation).)
+These instructions currently assume a OSX or Linux system, with [rbenv](https://github.com/sstephenson/rbenv#installation) and [ruby-build](https://github.com/sstephenson/ruby-build#installation) installed. These tools allow you to use different versions of ruby than your operating system provides — like [JRuby](http://jruby.org/), a version of Ruby that runs inside the Java JVM. (Tabula needs JRuby — it won't work on a normal version of Ruby.)
 
-1. Install [homebrew](http://brew.sh/) if you don't have it already.
-2. `brew update`
-3. `brew install rbenv ruby-build`. (Make sure you add the `if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi` line to your `.bash_profile` or your `.zshrc` or etc and then open a new terminal window.)
-4. `rbenv install jruby-1.7.12`
-5. `RBENV_VERSION=jruby-1.7.12 rbenv rehash`
-6. `RBENV_VERSION=jruby-1.7.12 jruby -S gem install tabula-extractor`
+**OS X**: You can get rbenv and ruby-build by installing [homebrew](http://brew.sh/) and doing `brew update && brew install rbenv ruby-build`.
 
+**Linux**: Follow the [rbenv install instructions](https://github.com/sstephenson/rbenv#installation) and the [ruby-build install instructions](https://github.com/sstephenson/ruby-build#installation).
+
+In both cases, make sure you add the `if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi` line to your `.bash_profile` or your `.zshrc` or etc and then open a new terminal window so that those changes take effect.
+
+Once you have rbenv installed, you can install `tabula-extractor` by doing:
+
+1. `rbenv install jruby-1.7.15`
+2. `RBENV_VERSION=jruby-1.7.15 rbenv rehash`
+3. `RBENV_VERSION=jruby-1.7.15 jruby -S gem install tabula-extractor`
+
+*Protip:* You can do `export RBENV_VERSION=jruby-1.7.15` and skip typing that in at the front of every line for the rest of these instructions. (This goes away if you log out, or if you open a new terminal tab or terminal window.)
 
 ## Grab coordinates of the table you want
 
 The command-line Tabula extractor tool needs the coordinates (in *point measurements*, not *pixels*) of the table you want to extract. (Alternatively, it can auto-detect tables, but if you're dealing with thousands of pages with identical regions, it's better to be explicit.)
+
+### Use the Tabula app to grab table coordinates
+
+1. Download Tabula from http://tabula.technology/ if you haven't already.
+2. Open Tabula and upload your PDF into the local web page that appears. (Don't worry! This web site is on your computer and none of your data gets shared onto the internet.)
+3. Select a table area, and when the download prompt appears, click "Advanced Options" in the lower-left.
+4. Click "Download Data As" and select "tabula-extractor Script" and save this file somewhere you can find it.
+5. Open the script you downloaded in a code editor. Go down to the **Using tabula-extractor with coordinates** section below, and you'll see that the values you want in that tutorial section are already filled in. You can use this as a starting point to process many of the same type of document, for example if you have a monthly report that is generated as separate PDFs for each month, and the table you want is located in the exact same place each time.
 
 ### Use **Preview**  to grab table coordinates (OS X only)
 
@@ -47,38 +61,6 @@ Note the `left`, `top`, `height`, and `width` parameters and calculate the follo
 
 You'll need four values these in Part 3: "Using tabula-extractor with coordinates", below.
 
-### Use web Tabula to grab table coordinates
-
-Download the [full web version of Tabula](http://tabula.nerdpower.org/), if you don't have it.
-
-Open the Tabula app and wait for it to load in your browser.
-
-"Upload" the file you want to measure. Don't use the "Auto-detect tables" setting.
-
----
-
-Open the Developer Tools "network" tool. Just to get it ready.
-
-* **Firefox**:  Tools->Web Developer->Network.
-* **Chrome**: View->Developer->Javascript Console. Then go to the "Network" tab. 
-
----
-
-Select the part of the page you want on the first page. Don't repeat the selection across all the pages.
-
-You'll see a POST request pop up in your network tool. Click on the request.
-
-* **Firefox**: Click on the "Params" tab and copy the value of `coords`.  
-  <a href="https://d2p12wh0p3fo1n.cloudfront.net/files/20140516/te-fx.png"><img src="https://d2p12wh0p3fo1n.cloudfront.net/files/20140516/te-fx.png" width="50"/></a>  
-* **Chrome**: In the "Headers" tab, scroll down to "Form Data" and copy the value of `coords`.  
-  <a href="https://d2p12wh0p3fo1n.cloudfront.net/files/20140516/te-chrome.png"><img src="https://d2p12wh0p3fo1n.cloudfront.net/files/20140516/te-chrome.png" width="50"/></a>
-
----
-
-Copy down these values from `coords`: `x1`, `x2`, `y1` and `y2`. You'll need these in Part 3: "Using tabula-extractor with coordinates", below.
-
-You can close the Tabula app and close that Tabula browser window.
-
 
 
 
@@ -89,7 +71,7 @@ Open up your terminal.
 You can now use these coordinates doing this:
 
 ```bash
-RBENV_VERSION=jruby-1.7.12 tabula -p all -a $y1,$x1,$y2,$x2 -o $csvfile $filename
+RBENV_VERSION=jruby-1.7.15 tabula -p all -a $y1,$x1,$y2,$x2 -o $csvfile $filename
 ```
 where:
 * `$y1`, `$x1`, etc. are the numbers you got above
@@ -101,7 +83,7 @@ You can safely ignore any `SLF4J:` warning messages.
 Example:
 
 ```bash
-$ RBENV_VERSION=jruby-1.7.12 tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o data_table.csv report.pdf
+$ RBENV_VERSION=jruby-1.7.15 tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o data_table.csv report.pdf
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
@@ -124,6 +106,6 @@ You can write a script like this to iterate over many identical-format PDFs in a
 ```bash
 #!/bin/bash
 for f in /path/to/dir/*.pdf; do
-	RBENV_VERSION=jruby-1.7.12 tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o $f.csv $f
+	RBENV_VERSION=jruby-1.7.15 tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o $f.csv $f
 done
 ```
