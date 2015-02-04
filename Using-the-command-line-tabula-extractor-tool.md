@@ -15,7 +15,13 @@ Contents:
 
 ## Install JRuby & tabula-extractor
 
-These instructions currently assume a OSX or Linux system, with [rbenv](https://github.com/sstephenson/rbenv#installation) and [ruby-build](https://github.com/sstephenson/ruby-build#installation) installed. These tools allow you to use different versions of ruby than your operating system provides — like [JRuby](http://jruby.org/), a version of Ruby that runs inside the Java JVM. (Tabula needs JRuby — it won't work on a normal version of Ruby.)
+Tabula requires JRuby (a version of Ruby that runs inside the Java JVM). It won't work on a normal copy of Ruby. So let's install that and a copy of Tabula.
+
+These instructions currently assume a OSX or Linux system.
+
+### Using rbenv
+
+The recommended way is to use [rbenv](https://github.com/sstephenson/rbenv#installation) and [ruby-build](https://github.com/sstephenson/ruby-build#installation). These tools allow you to switch between different versions of Ruby easily, without having gems installed for one Ruby version conflict with gems installed for another.
 
 **OS X**: You can get rbenv and ruby-build by installing [homebrew](http://brew.sh/) and doing `brew update && brew install rbenv ruby-build`.
 
@@ -25,11 +31,41 @@ In both cases, make sure you add the `if which rbenv > /dev/null; then eval "$(r
 
 Once you have rbenv installed, you can install `tabula-extractor` by doing:
 
-1. `rbenv install jruby-1.7.15`
-2. `RBENV_VERSION=jruby-1.7.15 rbenv rehash`
-3. `RBENV_VERSION=jruby-1.7.15 jruby -S gem install tabula-extractor`
+1. `export RBENV_VERSION=jruby-1.7.15`. **Note:** This goes away if you log out, or if you open a new terminal tab or terminal window. If you want to make it permanent, do `rbenv global jruby-1.7.15` instead (which might not be what you want if you already do Ruby development with a normal version of Ruby).
+2. `rbenv install`
+3. `rbenv rehash`
+4. `jruby -S gem install tabula-extractor`
 
-*Protip:* You can do `export RBENV_VERSION=jruby-1.7.15` and skip typing that in at the front of every line for the rest of these instructions. (This goes away if you log out, or if you open a new terminal tab or terminal window.)
+You should now be able to run Tabula:
+
+```shell
+tabula --help
+```
+
+### Alternate, manual installation method
+
+```shell
+cd $HOME
+wget https://s3.amazonaws.com/jruby.org/downloads/1.7.16.1/jruby-bin-1.7.16.1.tar.gz
+tar zxvf jruby-bin-1.7.16.1.tar.gz
+
+echo "export JRUBY_HOME=\$HOME/jruby-1.7.16.1" >> ~/.bashrc
+echo "export PATH=\$JRUBY_HOME/bin:\$PATH" >> ~/.bashrc
+``
+
+Then logout/login, or open a new terminal tab to make the changes take effect.
+
+Now install Tabula and some dependencies:
+
+```shell
+jruby -S gem install jruby-openssl tabula-extractor
+```
+
+You should now be able to run Tabula:
+
+```shell
+tabula --help
+```
 
 ## Grab coordinates of the table you want
 
@@ -71,7 +107,7 @@ Open up your terminal.
 You can now use these coordinates doing this:
 
 ```bash
-RBENV_VERSION=jruby-1.7.15 tabula -p all -a $y1,$x1,$y2,$x2 -o $csvfile $filename
+tabula -p all -a $y1,$x1,$y2,$x2 -o $csvfile $filename
 ```
 where:
 * `$y1`, `$x1`, etc. are the numbers you got above
@@ -83,7 +119,7 @@ You can safely ignore any `SLF4J:` warning messages.
 Example:
 
 ```bash
-$ RBENV_VERSION=jruby-1.7.15 tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o data_table.csv report.pdf
+$ tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o data_table.csv report.pdf
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
@@ -105,7 +141,8 @@ You can write a script like this to iterate over many identical-format PDFs in a
 
 ```bash
 #!/bin/bash
+export RBENV_VERSION=jruby-1.7.15
 for f in /path/to/dir/*.pdf; do
-	RBENV_VERSION=jruby-1.7.15 tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o $f.csv $f
+	tabula -p all -a 49.5,52.3285714,599.6571428,743.91428571 -o $f.csv $f
 done
 ```
