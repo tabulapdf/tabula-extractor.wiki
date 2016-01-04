@@ -32,7 +32,7 @@ In both cases, make sure you add the `if which rbenv > /dev/null; then eval "$(r
 Once you have rbenv installed, you can install `tabula-extractor` by doing:
 
 1. `export RBENV_VERSION=jruby-1.7.15`. **Note:** This goes away if you log out, or if you open a new terminal tab or terminal window. If you want to make it permanent, do `rbenv global jruby-1.7.15` instead (which might not be what you want if you already do Ruby development with a normal version of Ruby).
-2. `rbenv install`
+2. `rbenv install jruby-1.7.15`
 3. `rbenv rehash`
 4. `jruby -S gem install tabula-extractor`
 
