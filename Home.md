@@ -4,8 +4,6 @@ If you are looking for the main Tabula app, please visit http://tabula.technolog
 
 If you are looking for the processing engine behind Tabula or the command-line `tabula` tool, please see [the tabula-java repo](https://github.com/tabulapdf/tabula-java).
 
----
-
 * [[How to use the tabula-extractor library|Using-the-jruby-library]], inside ruby scripts that run on JRuby.
 
 See also:
